@@ -1,8 +1,8 @@
 # Homebrew cask template for the netleap-org/homebrew-tap repository. `publish.sh cask <tag>` fills it in from that
 # release's manifest, so the cask points at the same package as the website and the in-app updater
 cask "netleap" do
-  version "0.3.8"
-  sha256 "6da356bbd04cfcf0ea7c22e5fe179bbcc7c3d637c74d4550ec13bda2a7c0f3b7"
+  version "0.3.9"
+  sha256 "19aeb17710f1ebe952e2df189305149eef46e3c0f0d4ef196257027b1701ff7e"
 
   url "https://downloads.netleap.org/netleap/v#{version}/NetLeap-#{version}.pkg"
   name "Netleap"
