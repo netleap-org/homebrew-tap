@@ -1,10 +1,10 @@
 # Homebrew cask template for the netleap-org/homebrew-tap repository. `publish.sh cask <tag>` fills it in from that
 # release's manifest, so the cask points at the same package as the website and the in-app updater
 cask "netleap" do
-  version "0.3.9"
-  sha256 "19aeb17710f1ebe952e2df189305149eef46e3c0f0d4ef196257027b1701ff7e"
+  version "0.3.10"
+  sha256 "8514640878084aaf5291b6c46a910e2f9c1f5aced2be8960e410cfda7bc53142"
 
-  url "https://downloads.netleap.org/netleap/v#{version}/NetLeap-#{version}.pkg"
+  url "https://downloads.netleap.org/netleap/macos/v0.3.10/NetLeap-#{version}.pkg"
   name "Netleap"
   desc "Private network client"
   homepage "https://netleap.org/"
@@ -27,6 +27,16 @@ cask "netleap" do
   uninstall quit:    "com.netleap.org.sdwan",
             signal:  ["TERM", "com.netleap.org.sdwan"],
             pkgutil: "com.netleap.org.sdwan.pkg",
+            script:  {
+              executable: "/bin/sh",
+              args:       [
+                "-c",
+                "target='/Applications/NetLeap.app/Contents/MacOS/netleap-cli'; " \
+                "link='/usr/local/bin/netleap'; " \
+                "if [ -L \"$link\" ] && [ \"$(readlink \"$link\")\" = \"$target\" ]; then rm -f \"$link\"; fi",
+              ],
+              sudo:       true,
+            },
             delete:  "/Applications/NetLeap.app"
 
   # The device key and the keychain token must go together: removing only one makes the next launch register a new
